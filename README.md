@@ -1,16 +1,56 @@
-﻿# IR-BOX-SAX
+# IR-BOX-SAX
 
 32 presets de IR para usar o **M-VAVE IR BOX** com **sax alto** captado por um **Shure SM57**.
 
 O IR BOX foi feito para simular caixas de guitarra e baixo. Aqui ele vira um processador de timbre para sax: cada IR leva a equalização de sax já embutida e aproxima o timbre de microfones de estúdio, de canais de mesa clássicos e do som gravado de saxofonistas conhecidos.
 
-Lista completa: [LISTA_PRESETS_SAX.txt](LISTA_PRESETS_SAX.txt) · Detalhes e limites: [GUIA_PRESETS_SAX.md](GUIA_PRESETS_SAX.md)
+Lista em texto: [LISTA_PRESETS_SAX.txt](LISTA_PRESETS_SAX.txt) · Detalhes e limites: [GUIA_PRESETS_SAX.md](GUIA_PRESETS_SAX.md)
 
 ## Baixar os presets
 
 **[Baixar IR-BOX-SAX-presets.zip](https://github.com/RubensLuteroDev/IR-BOX-SAX/releases/latest/download/IR-BOX-SAX-presets.zip)**: os 32 arquivos WAV, a lista e o `presets.json`.
 
 Também dá para baixar um WAV por vez na pasta [IRs_SAX](IRs_SAX), ou o projeto inteiro em **Code > Download ZIP**.
+
+## Lista de presets
+
+| Slot | Nome no pedal | Tipo | Timbre | Arquivo |
+|---|---|---|---|---|
+| 01 | **U87 Studio** | Microfone | Neumann U87: neutro, brilho suave em 8-12 kHz | [01_U87_Studio.wav](IRs_SAX/01_U87_Studio.wav) |
+| 02 | **C414 Brilho** | Microfone | AKG C414 XLII: presenca e brilho, sax bem definido | [02_C414_Brilho.wav](IRs_SAX/02_C414_Brilho.wav) |
+| 03 | **R121 Fita** | Microfone | Royer R-121 (fita): quente, agudos macios | [03_R121_Fita.wav](IRs_SAX/03_R121_Fita.wav) |
+| 04 | **U47 Vintage** | Microfone | Neumann U47 (valvula): corpo nos medios-graves, classico | [04_U47_Vintage.wav](IRs_SAX/04_U47_Vintage.wav) |
+| 05 | **MD421 Rock** | Microfone | Sennheiser MD421: medio com ataque, corta na banda | [05_MD421_Rock.wav](IRs_SAX/05_MD421_Rock.wav) |
+| 06 | **RE20 Radio** | Microfone | Electro-Voice RE20: plano, grave controlado | [06_RE20_Radio.wav](IRs_SAX/06_RE20_Radio.wav) |
+| 07 | **Coles4038 Jazz** | Microfone | Coles 4038 (fita BBC): escuro e aveludado | [07_C4038_Jazz.wav](IRs_SAX/07_C4038_Jazz.wav) |
+| 08 | **SM57 Natural** | Microfone | SM57 so com a EQ de sax (sem emulacao) | [08_SM57_Natural.wav](IRs_SAX/08_SM57_Natural.wav) |
+| 09 | **Sax Ao Vivo** | Uso / efeito | Palco: menos grave e menos agudo, reduz microfonia | [09_Sax_Ao_Vivo.wav](IRs_SAX/09_Sax_Ao_Vivo.wav) |
+| 10 | **Sanborn Solo** | Saxofonista | Inspirado em David Sanborn: U87 com presenca forte em 2.5 kHz | [10_Sanborn_Solo.wav](IRs_SAX/10_Sanborn_Solo.wav) |
+| 11 | **Kenny G Smooth** | Saxofonista | Inspirado em Kenny G: R-121, medios redondos, topo macio | [11_KennyG_Smooth.wav](IRs_SAX/11_KennyG_Smooth.wav) |
+| 12 | **U87 Sala Curta** | Uso / efeito | U87 + reflexoes iniciais de sala pequena (46 ms) | [12_Sala_Curta.wav](IRs_SAX/12_Sala_Curta.wav) |
+| 13 | **LoFi Radio** | Uso / efeito | Efeito radio antigo | [13_LoFi_Radio.wav](IRs_SAX/13_LoFi_Radio.wav) |
+| 14 | **SSL E Sax** | Mesa / pré / fita | Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz | [14_SSL_E_Sax.wav](IRs_SAX/14_SSL_E_Sax.wav) |
+| 15 | **SSL G Punch** | Mesa / pré / fita | Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto | [15_SSL_G_Punch.wav](IRs_SAX/15_SSL_G_Punch.wav) |
+| 16 | **Bird Bebop** | Saxofonista | Inspirado em Charlie Parker: U47, medio focado e cortante | [16_Bird_Bebop.wav](IRs_SAX/16_Bird_Bebop.wav) |
+| 17 | **Desmond Cool** | Saxofonista | Inspirado em Paul Desmond: Coles 4038, seco e aveludado | [17_Desmond_Cool.wav](IRs_SAX/17_Desmond_Cool.wav) |
+| 18 | **Cannonball** | Saxofonista | Inspirado em Cannonball Adderley: U47 encorpado e brilhante | [18_Cannonball.wav](IRs_SAX/18_Cannonball.wav) |
+| 19 | **Dulfer Funk** | Saxofonista | Inspirado em Candy Dulfer: MD421, ataque e presenca para funk | [19_Dulfer_Funk.wav](IRs_SAX/19_Dulfer_Funk.wav) |
+| 20 | **LeRoi Moore** | Saxofonista | Inspirado em LeRoi Moore (DMB): corpo e medio marcado, funk | [20_LeRoi_Moore.wav](IRs_SAX/20_LeRoi_Moore.wav) |
+| 21 | **Jeff Coffin** | Saxofonista | Inspirado em Jeff Coffin (DMB): grande, moderno, com borda | [21_Jeff_Coffin.wav](IRs_SAX/21_Jeff_Coffin.wav) |
+| 22 | **Coltrane** | Saxofonista | Inspirado em John Coltrane: escuro, denso, medios cheios | [22_Coltrane.wav](IRs_SAX/22_Coltrane.wav) |
+| 23 | **Neve 1073** | Mesa / pré / fita | Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso | [23_Neve_1073.wav](IRs_SAX/23_Neve_1073.wav) |
+| 24 | **API 550 Punch** | Mesa / pré / fita | EQ API 550: medio agressivo em 2.5 kHz, ataque firme | [24_API_550.wav](IRs_SAX/24_API_550.wav) |
+| 25 | **Helios 69** | Mesa / pré / fita | Console Helios (anos 60/70): medio-grave redondo, agudo vintage | [25_Helios_69.wav](IRs_SAX/25_Helios_69.wav) |
+| 26 | **Studer A80 Tape** | Mesa / pré / fita | Fita Studer A80: reforco de grave (head bump) e topo arredondado | [26_Studer_Tape.wav](IRs_SAX/26_Studer_Tape.wav) |
+| 27 | **Maceo Parker** | Saxofonista | Inspirado em Maceo Parker (James Brown): funk nasal e brilhante | [27_Maceo_Parker.wav](IRs_SAX/27_Maceo_Parker.wav) |
+| 28 | **Phil Woods** | Saxofonista | Inspirado em Phil Woods: bebop claro e cortante | [28_Phil_Woods.wav](IRs_SAX/28_Phil_Woods.wav) |
+| 29 | **Art Pepper** | Saxofonista | Inspirado em Art Pepper: west coast, quente e lirico | [29_Art_Pepper.wav](IRs_SAX/29_Art_Pepper.wav) |
+| 30 | **Kenny Garrett** | Saxofonista | Inspirado em Kenny Garrett: moderno, intenso, com borda | [30_Kenny_Garrett.wav](IRs_SAX/30_Kenny_Garrett.wav) |
+| 31 | **Grover Wash Jr** | Saxofonista | Inspirado em Grover Washington Jr.: soul suave e encorpado | [31_Grover_Wash.wav](IRs_SAX/31_Grover_Wash.wav) |
+| 32 | **Clemons Rock** | Saxofonista | Inspirado em Clarence Clemons (E Street Band): grande e roqueiro | [32_Big_Man_Rock.wav](IRs_SAX/32_Big_Man_Rock.wav) |
+
+Os nomes de saxofonistas indicam um timbre inspirado no som gravado deles, não o som deles.
+
 ## Ligação
 
 ```
