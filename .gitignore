@@ -1,0 +1,8 @@
+# editor de terceiros (clonar separadamente, ver README)
+tools/
+.venv/
+__pycache__/
+*.pyc
+# backups do pedal contem os IRs de fabrica da M-VAVE: nao publicar
+backups/
+dist/
