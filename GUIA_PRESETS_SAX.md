@@ -20,7 +20,7 @@ Gerados por `make_sax_irs.py`. A EQ de sax já está dentro de cada IR, então d
 | 13 | LoFi Radio | Efeito rádio antigo |
 | 14 | SSL E Sax | Curva de EQ típica de canal SSL 4000 E |
 | 15 | SSL G Punch | Curva de EQ típica de canal SSL G |
-| 16 | Bird Bebop | Inspirado em Charlie Parker: médio focado |
+| 16 | Gopalnath Raga | Inspirado em Kadri Gopalnath (sax carnático): FX com vogal "ah", ressonador tipo cítara em Mi bemol, swell ao contrário |
 | 17 | Desmond Cool | Inspirado em Paul Desmond: seco e aveludado |
 | 18 | Cannonball | Inspirado em Cannonball Adderley: encorpado e brilhante |
 | 19 | Dulfer Funk | Inspirado em Candy Dulfer: ataque para funk |
@@ -49,6 +49,7 @@ Para voltar tudo ao original: `tools\.venv\Scripts\python tools\scripts\irbox_to
 - **Salas de estúdio famosas:** o pedal só aceita 46 ms de IR. Uma sala de estúdio precisa de 0,5 a 3 s, então só cabem reflexões iniciais (slot 12). Reverb de verdade tem que vir da mesa ou de um pedal de reverb.
 - **Saxofonistas:** são timbres inspirados no som gravado deles, não o som deles. Boa parte do som vem do instrumento, da boquilha e de quem toca.
 - **Oitavador e harmonizador:** impossível no IR BOX. Um IR só filtra o som, não muda a altura das notas. É preciso um pedal à parte, ligado antes do IR BOX.
+- **FX do slot 16:** o IR é fixo e dura 46 ms. Cabem o ressonador e o swell curto, mas não modulação (phaser, flanger, wah que varre) nem delay longo.
 
 ## Instalar
 

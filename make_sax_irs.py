@@ -6,8 +6,9 @@ fabricantes (magnitude apenas). Isso muda o timbre na direcao do microfone-alvo;
 nao reproduz transientes, diagrama polar nem o pre/valvula do microfone real.
 
 Formato de saida (o que o IR BOX usa): WAV mono, 44.1 kHz, 24-bit, 2048 amostras.
-Todos os IRs saem com o mesmo nivel medio entre 200 Hz e 4 kHz, para os presets
-terem volume parecido.
+A energia de cada IR e espalhada em ~6 ms (spread) para caber mais nivel sob o pico
+de 0 dBFS. Todos saem com o mesmo nivel medio entre 200 Hz e 4 kHz (o maximo que o
+IR mais limitado permite), para os presets terem volume parecido.
 
   tools\\.venv\\Scripts\\python make_sax_irs.py
 """
@@ -133,9 +134,9 @@ PRESETS = [
      lambda f: mic_swap(f, "C414") + hp(f, 90, 3) + bell(f, 200, 1.5, 1.0)
      + bell(f, 450, -3, 1.8) + bell(f, 1800, 2.5, 1.2) + shelf(f, 10000, 1.5, high=True), None),
     # Inspirados em saxofonistas (aproximacao de timbre, nao e o som deles)
-    ("16_Bird_Bebop", "Bird Bebop", "Inspirado em Charlie Parker: U47, medio focado e cortante",
-     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 1500, 2.5, 1.0)
-     + lp(f, 10000, 2), None),
+    ("16_Gopalnath_Raga", "Gopalnath Raga", "Inspirado em Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario",
+     lambda f: hp(f, 200, 3) + bell(f, 750, 6, 2.5) + bell(f, 1250, 5, 3.0)
+     + bell(f, 2600, 4, 3.0) + bell(f, 450, -4, 1.5) + lp(f, 8000, 3), "psico"),
     ("17_Desmond_Cool", "Desmond Cool", "Inspirado em Paul Desmond: Coles 4038, seco e aveludado",
      lambda f: sax_clean(f) + mic_swap(f, "C4038") + bell(f, 600, 1, 1.0)
      + bell(f, 3000, -1.5, 1.0), None),
@@ -215,12 +216,72 @@ def add_room(h):
     return h + wet
 
 
+def spread(h, iters=200, win_ms=6.0, decay_ms=4.0, seed=1):
+    """Espalha a energia do IR em ~6 ms (fase aleatoria) mantendo a curva.
+
+    O IR de fase minima concentra a energia em poucas amostras; com o pico limitado
+    a 0 dBFS ele passa pouco sinal. Espalhado, o mesmo pico permite ~17 dB a mais,
+    com a curva mudando no maximo ~1 dB (em 1/3 de oitava).
+    """
+    f = np.fft.rfftfreq(NFFT, 1 / RATE)
+    H0 = np.fft.rfft(h, NFFT)
+    mag = np.abs(H0)
+    n = np.arange(TAPS)
+    L = int(win_ms * 1e-3 * RATE)
+    rng = np.random.default_rng(seed)
+    x = np.fft.irfft(mag * np.exp(1j * (np.angle(H0) + rng.uniform(-np.pi, np.pi, len(f)) * (f > 80))), NFFT)
+    env = np.where(n < L, 1, np.exp(-(n - L) / (decay_ms * 1e-3 * RATE)))
+    for _ in range(iters):
+        x[TAPS:] = 0
+        x[:TAPS] *= env
+        pk = np.percentile(np.abs(x[:TAPS]), 99.5)
+        x[:TAPS] = np.clip(x[:TAPS], -pk, pk)
+        x = np.fft.irfft(mag * np.exp(1j * np.angle(np.fft.rfft(x))), NFFT)
+    return x[:TAPS].copy()
+
+
+def add_psico(h):
+    """Efeito do slot 16: ressonador metalico afinado em Mi bemol + swell ao contrario.
+
+    - Ressonador: pente com realimentacao a cada 6.43 ms (155.6 Hz = Eb3, a tonica do
+      sax alto). Realca a serie harmonica de Eb e da um zumbido metalico, tipo sitar/robo.
+    - Swell: ruido filtrado que cresce ate 42 ms e corta seco, como reverb ao contrario
+      (cada nota ganha um "vuush" que sobe logo depois do ataque).
+    Tudo cabe nos 46 ms do pedal. Nao ha modulacao: um IR e fixo, nao varre como phaser.
+    """
+    n = np.arange(TAPS)
+    t = n / RATE
+    f = np.fft.rfftfreq(NFFT, 1 / RATE)
+    # ressonador afinado
+    d = int(round(RATE / 155.56))
+    comb = np.zeros(TAPS)
+    for k in range(1, TAPS // d + 1):
+        comb[k * d] = 0.82 ** k              # todos positivos: realca a serie de Eb
+    wet_comb = np.convolve(h, comb)[:TAPS]
+    # swell ao contrario
+    rng = np.random.default_rng(16)
+    sw = rng.standard_normal(TAPS)
+    T = np.fft.rfft(sw, NFFT)
+    T *= 10 ** ((hp(f, 600, 2) + lp(f, 7000, 3) + bell(f, 2400, 6, 1.5)) / 20)
+    sw = np.fft.irfft(T, NFFT)[:TAPS]
+    end = 0.042
+    env = np.where(t < end, (t / end) ** 3, 0.0)
+    sw *= env
+    wet_sw = np.convolve(h, sw)[:TAPS]
+    wet_sw *= np.sqrt(np.sum(h ** 2) * 2.0 / np.sum(wet_sw ** 2))   # ~+3 dB acima do som direto
+    return h + 0.7 * wet_comb + wet_sw
+
+
 def design(curve, room):
     f = np.fft.rfftfreq(NFFT, 1 / RATE)
     db = curve(f)
     h = min_phase(10 ** (db / 20))[:TAPS].copy()
-    if room:
-        h = add_room(h)
+    if room == "psico":
+        h = add_psico(spread(h))
+    else:
+        h = spread(h)
+    if room == "room":
+        h = add_room(h)          # reflexoes depois do spread, para manter a sala
     fade = 256
     h[-fade:] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, fade)))
     return h
@@ -235,18 +296,17 @@ def band_gain_db(h):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    target_db = 6.0  # nivel medio 200 Hz-4 kHz, como os IRs de fabrica (~+6 dB)
     irs = []
     for key, name, desc, curve, room in PRESETS:
         h = design(curve, room)
-        h *= 10 ** ((target_db - band_gain_db(h)) / 20)
+        h *= 0.98 / np.abs(h).max()          # cada IR no maximo que o pico permite
         irs.append((key, name, desc, h))
-    worst = max(np.abs(h).max() for *_, h in irs)
-    common = min(1.0, 0.98 / worst)          # mesmo fator para todos: nivel igual
+    # todos no nivel do mais baixo, para os presets terem o mesmo volume
+    target_db = min(band_gain_db(h) for *_, h in irs)
     f = np.fft.rfftfreq(8192, 1 / RATE)
     manifest = []
     for key, name, desc, h in irs:
-        h = h * common
+        h = h * 10 ** ((target_db - band_gain_db(h)) / 20)
         assert len(name) <= 16 and name.isascii()
         path = OUT / f"{key}.wav"
         export_wav([int(round(v * 8388607)) for v in h], path)
@@ -255,7 +315,7 @@ def main():
                for hz in (100, 250, 1000, 3000, 6000, 10000, 15000)}
         manifest.append({"arquivo": path.name, "nome": name, "descricao": desc, "dB_por_Hz": pts})
         print(f"{path.name:22s} '{name}'  pico {np.abs(h).max():.2f}  {pts}")
-    print(f"ganho comum aplicado: {20*np.log10(common):+.1f} dB")
+    print(f"nivel comum 200 Hz-4 kHz: {target_db:+.1f} dB")
     (OUT / "presets.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
 

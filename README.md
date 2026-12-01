@@ -31,7 +31,7 @@ Também dá para baixar um WAV por vez na pasta [IRs_SAX](IRs_SAX), ou o projeto
 | 13 | **LoFi Radio** | Uso / efeito | Efeito radio antigo | [13_LoFi_Radio.wav](IRs_SAX/13_LoFi_Radio.wav) |
 | 14 | **SSL E Sax** | Mesa / pré / fita | Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz | [14_SSL_E_Sax.wav](IRs_SAX/14_SSL_E_Sax.wav) |
 | 15 | **SSL G Punch** | Mesa / pré / fita | Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto | [15_SSL_G_Punch.wav](IRs_SAX/15_SSL_G_Punch.wav) |
-| 16 | **Bird Bebop** | Saxofonista | Inspirado em Charlie Parker: U47, medio focado e cortante | [16_Bird_Bebop.wav](IRs_SAX/16_Bird_Bebop.wav) |
+| 16 | **Gopalnath Raga** | Saxofonista / FX | Inspirado em Kadri Gopalnath (sax carnático): FX psicodélico com vogal "ah", ressonador tipo cítara afinado em Mi bemol e swell ao contrário | [16_Gopalnath_Raga.wav](IRs_SAX/16_Gopalnath_Raga.wav) |
 | 17 | **Desmond Cool** | Saxofonista | Inspirado em Paul Desmond: Coles 4038, seco e aveludado | [17_Desmond_Cool.wav](IRs_SAX/17_Desmond_Cool.wav) |
 | 18 | **Cannonball** | Saxofonista | Inspirado em Cannonball Adderley: U47 encorpado e brilhante | [18_Cannonball.wav](IRs_SAX/18_Cannonball.wav) |
 | 19 | **Dulfer Funk** | Saxofonista | Inspirado em Candy Dulfer: MD421, ataque e presenca para funk | [19_Dulfer_Funk.wav](IRs_SAX/19_Dulfer_Funk.wav) |
@@ -99,6 +99,7 @@ Para mudar um timbre, edite a lista `PRESETS` em `make_sax_irs.py`. Os nomes no 
 - LOW CUT e HI CUT todos para a esquerda.
 - EQ do app desligada nesses slots (a EQ já está no IR).
 - Volume do preset em 100 em todos; ajuste o VOL geral no botão.
+- Os IRs estão cerca de 17 dB mais altos que na primeira versão (o nível fica um pouco acima dos presets de fábrica). Se você atualizar a partir dela, comece com o VOL ou o ganho do pré baixo.
 
 ## Limites
 
@@ -106,6 +107,7 @@ Para mudar um timbre, edite a lista `PRESETS` em `make_sax_irs.py`. Os nomes no 
 - **Mesas, pré e fita (SSL, Neve, API, Helios, Studer):** só a curva de EQ típica. Saturação e compressão não são possíveis com IR.
 - **Salas:** o pedal aceita só 46 ms de IR, então cabem apenas reflexões iniciais. Reverb deve vir da mesa ou de um pedal.
 - **Saxofonistas:** timbre inspirado no som gravado, não o som deles.
+- **FX do slot 16 (Gopalnath Raga):** o IR é fixo e dura 46 ms. Cabem o ressonador afinado e o swell curto, mas não modulação (phaser, flanger, wah que varre) nem delay longo. Os glissandos e ornamentos do estilo carnático ficam por conta de quem toca.
 - **Oitavador / harmonizador:** impossível com IR; use um pedal à parte antes do IR BOX.
 
 Os nomes de microfones, mesas e artistas são usados só como referência de timbre. Este projeto não tem relação com essas marcas, com a M-VAVE nem com os artistas citados.
