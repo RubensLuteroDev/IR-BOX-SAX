@@ -1,44 +1,48 @@
-﻿PRESETS SAX ALTO - M-VAVE IR BOX (microfone Shure SM57)
+PRESETS SAX ALTO - M-VAVE IR BOX (microfone Shure SM57)
 
 MICROFONES
-01 - U87 Studio ...... Neumann U87: neutro, brilho suave
-02 - C414 Brilho ..... AKG C414: presenca e brilho
-03 - R121 Fita ....... Royer R-121 (fita): quente, agudos macios
-04 - U47 Vintage ..... Neumann U47: corpo nos medios-graves
-05 - MD421 Rock ...... Sennheiser MD421: ataque, corta na banda
-06 - RE20 Radio ...... Electro-Voice RE20: plano, grave controlado
-07 - Coles4038 Jazz .. Coles 4038 (fita): escuro e aveludado
-08 - SM57 Natural .... SM57 so com EQ de sax
+01 - U87 Studio ....... Neumann U87: neutro, brilho suave em 8-12 kHz
+02 - R121 Fita ........ Royer R-121 (fita): quente, agudos macios
+03 - U47 Vintage ...... Neumann U47 (valvula): corpo nos medios-graves, classico
+04 - MD421 Rock ....... Sennheiser MD421: medio com ataque, corta na banda
+05 - RE20 Radio ....... Electro-Voice RE20: plano, grave controlado
+06 - Coles4038 Jazz ... Coles 4038 (fita BBC): escuro e aveludado
+07 - SM57 Natural ..... SM57 so com a EQ de sax (sem emulacao)
 
-USO / EFEITO
-09 - Sax Ao Vivo ..... Palco, menos microfonia
-12 - U87 Sala Curta .. U87 + ambiente de sala pequena
-13 - LoFi Radio ...... Efeito radio antigo
+PALCO
+08 - Sax Ao Vivo ...... Palco: menos grave e menos agudo, reduz microfonia
 
-MESAS, PRES E FITA
-14 - SSL E Sax ....... EQ de canal SSL 4000 E
-15 - SSL G Punch ..... EQ de canal SSL G
-23 - Neve 1073 ....... Medios-graves gordos, topo sedoso
-24 - API 550 Punch ... Medio agressivo, ataque firme
-25 - Helios 69 ....... Console vintage anos 60/70
-26 - Studer A80 Tape . Gravador de fita: grave reforcado, topo redondo
+AMBIENTE
+09 - U87 Sala Curta ... U87 + reflexoes iniciais de sala pequena (46 ms)
 
-SAXOFONISTAS (estilo inspirado)
-10 - Sanborn Solo .... David Sanborn: presenca forte
-11 - Kenny G Smooth .. Kenny G: redondo e macio
-16 - Gopalnath Raga .. Kadri Gopalnath: FX tipo citara em Eb, swell ao contrario
-17 - Desmond Cool .... Paul Desmond: seco e aveludado
-18 - Cannonball ...... Cannonball Adderley: encorpado e brilhante
-19 - Dulfer Funk ..... Candy Dulfer: ataque para funk
-20 - LeRoi Moore ..... LeRoi Moore (Dave Matthews Band)
-21 - Jeff Coffin ..... Jeff Coffin (Dave Matthews Band)
-22 - Coltrane ........ John Coltrane: escuro e denso
-27 - Maceo Parker .... Maceo Parker (James Brown): funk nasal e brilhante
-28 - Phil Woods ...... Phil Woods: bebop claro e cortante
-29 - Art Pepper ...... Art Pepper: west coast, quente e lirico
-30 - Kenny Garrett ... Kenny Garrett: moderno, intenso
-31 - Grover Wash Jr .. Grover Washington Jr.: soul suave e encorpado
-32 - Clemons Rock .... Clarence Clemons (E Street Band): grande e roqueiro
+SAXOFONISTAS
+10 - Sanborn Solo ..... David Sanborn: U87 com presenca forte em 2.5 kHz
+11 - Kenny G Smooth ... Kenny G: R-121, medios redondos, topo macio
+12 - Andre Paganelli .. Andre Paganelli (smooth jazz/gospel): doce e cantado, corpo quente, brilho aveludado
+13 - Grover Wash Jr ... Grover Washington Jr.: soul suave e encorpado
+14 - Desmond Cool ..... Paul Desmond: Coles 4038, seco e aveludado
+15 - Cannonball ....... Cannonball Adderley: U47 encorpado e brilhante
+16 - Coltrane ......... John Coltrane: escuro, denso, medios cheios
+17 - Phil Woods ....... Phil Woods: bebop claro e cortante
+18 - Art Pepper ....... Art Pepper: west coast, quente e lirico
+19 - Kenny Garrett .... Kenny Garrett: moderno, intenso, com borda
+20 - Dulfer Funk ...... Candy Dulfer: MD421, ataque e presenca para funk
+21 - Maceo Parker ..... Maceo Parker (James Brown): funk nasal e brilhante
+22 - LeRoi Moore ...... LeRoi Moore (DMB): corpo e medio marcado, funk
+23 - Jeff Coffin ...... Jeff Coffin (DMB): grande, moderno, com borda
+24 - Clemons Rock ..... Clarence Clemons (E Street Band): grande e roqueiro
+
+MESAS, PRE E FITA
+25 - SSL E Sax ........ Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz
+26 - SSL G Punch ...... Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto
+27 - Neve 1073 ........ Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso
+28 - API 550 Punch .... EQ API 550: medio agressivo em 2.5 kHz, ataque firme
+29 - Helios 69 ........ Console Helios (anos 60/70): medio-grave redondo, agudo vintage
+30 - Studer A80 Tape .. Fita Studer A80: reforco de grave (head bump) e topo arredondado
+
+FX
+31 - Gopalnath Raga ... Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario
+32 - LoFi Radio ....... Efeito radio antigo
 
 COMO USAR
 - Botoes LOW CUT e HI CUT todos para a esquerda

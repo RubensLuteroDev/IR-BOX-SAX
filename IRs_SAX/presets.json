@@ -14,21 +14,7 @@
     }
   },
   {
-    "arquivo": "02_C414_Brilho.wav",
-    "nome": "C414 Brilho",
-    "descricao": "AKG C414 XLII: presenca e brilho, sax bem definido",
-    "dB_por_Hz": {
-      "100": 13.8,
-      "250": 13.1,
-      "1000": 14.3,
-      "3000": 13.9,
-      "6000": 13.9,
-      "10000": 17.4,
-      "15000": 18.4
-    }
-  },
-  {
-    "arquivo": "03_R121_Fita.wav",
+    "arquivo": "02_R121_Fita.wav",
     "nome": "R121 Fita",
     "descricao": "Royer R-121 (fita): quente, agudos macios",
     "dB_por_Hz": {
@@ -42,7 +28,7 @@
     }
   },
   {
-    "arquivo": "04_U47_Vintage.wav",
+    "arquivo": "03_U47_Vintage.wav",
     "nome": "U47 Vintage",
     "descricao": "Neumann U47 (valvula): corpo nos medios-graves, classico",
     "dB_por_Hz": {
@@ -56,7 +42,7 @@
     }
   },
   {
-    "arquivo": "05_MD421_Rock.wav",
+    "arquivo": "04_MD421_Rock.wav",
     "nome": "MD421 Rock",
     "descricao": "Sennheiser MD421: medio com ataque, corta na banda",
     "dB_por_Hz": {
@@ -70,7 +56,7 @@
     }
   },
   {
-    "arquivo": "06_RE20_Radio.wav",
+    "arquivo": "05_RE20_Radio.wav",
     "nome": "RE20 Radio",
     "descricao": "Electro-Voice RE20: plano, grave controlado",
     "dB_por_Hz": {
@@ -84,7 +70,7 @@
     }
   },
   {
-    "arquivo": "07_C4038_Jazz.wav",
+    "arquivo": "06_C4038_Jazz.wav",
     "nome": "Coles4038 Jazz",
     "descricao": "Coles 4038 (fita BBC): escuro e aveludado",
     "dB_por_Hz": {
@@ -98,7 +84,7 @@
     }
   },
   {
-    "arquivo": "08_SM57_Natural.wav",
+    "arquivo": "07_SM57_Natural.wav",
     "nome": "SM57 Natural",
     "descricao": "SM57 so com a EQ de sax (sem emulacao)",
     "dB_por_Hz": {
@@ -112,7 +98,7 @@
     }
   },
   {
-    "arquivo": "09_Sax_Ao_Vivo.wav",
+    "arquivo": "08_Sax_Ao_Vivo.wav",
     "nome": "Sax Ao Vivo",
     "descricao": "Palco: menos grave e menos agudo, reduz microfonia",
     "dB_por_Hz": {
@@ -123,6 +109,20 @@
       "6000": 10.9,
       "10000": 11.8,
       "15000": 8.2
+    }
+  },
+  {
+    "arquivo": "09_Sala_Curta.wav",
+    "nome": "U87 Sala Curta",
+    "descricao": "U87 + reflexoes iniciais de sala pequena (46 ms)",
+    "dB_por_Hz": {
+      "100": 11.7,
+      "250": 9.4,
+      "1000": 11.3,
+      "3000": 7.7,
+      "6000": 13.4,
+      "10000": 17.5,
+      "15000": 17.8
     }
   },
   {
@@ -154,273 +154,21 @@
     }
   },
   {
-    "arquivo": "12_Sala_Curta.wav",
-    "nome": "U87 Sala Curta",
-    "descricao": "U87 + reflexoes iniciais de sala pequena (46 ms)",
+    "arquivo": "12_Andre_Paganelli.wav",
+    "nome": "Andre Paganelli",
+    "descricao": "Inspirado em Andre Paganelli (smooth jazz/gospel): doce e cantado, corpo quente, brilho aveludado",
     "dB_por_Hz": {
-      "100": 11.7,
-      "250": 9.4,
-      "1000": 11.3,
-      "3000": 7.7,
+      "100": 13.2,
+      "250": 14.1,
+      "1000": 14.0,
+      "3000": 13.5,
       "6000": 13.4,
       "10000": 17.5,
-      "15000": 17.8
+      "15000": 15.5
     }
   },
   {
-    "arquivo": "13_LoFi_Radio.wav",
-    "nome": "LoFi Radio",
-    "descricao": "Efeito radio antigo",
-    "dB_por_Hz": {
-      "100": -34.2,
-      "250": -4.1,
-      "1000": 14.6,
-      "3000": 12.8,
-      "6000": -8.5,
-      "10000": -33.9,
-      "15000": -49.6
-    }
-  },
-  {
-    "arquivo": "14_SSL_E_Sax.wav",
-    "nome": "SSL E Sax",
-    "descricao": "Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz",
-    "dB_por_Hz": {
-      "100": 14.9,
-      "250": 12.9,
-      "1000": 13.8,
-      "3000": 15.1,
-      "6000": 11.2,
-      "10000": 16.1,
-      "15000": 19.2
-    }
-  },
-  {
-    "arquivo": "15_SSL_G_Punch.wav",
-    "nome": "SSL G Punch",
-    "descricao": "Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto",
-    "dB_por_Hz": {
-      "100": 15.7,
-      "250": 15.8,
-      "1000": 14.3,
-      "3000": 13.0,
-      "6000": 12.8,
-      "10000": 16.9,
-      "15000": 18.6
-    }
-  },
-  {
-    "arquivo": "16_Gopalnath_Raga.wav",
-    "nome": "Gopalnath Raga",
-    "descricao": "Inspirado em Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario",
-    "dB_por_Hz": {
-      "100": -11.1,
-      "250": 2.7,
-      "1000": 3.5,
-      "3000": 9.2,
-      "6000": 4.7,
-      "10000": -3.6,
-      "15000": -11.8
-    }
-  },
-  {
-    "arquivo": "17_Desmond_Cool.wav",
-    "nome": "Desmond Cool",
-    "descricao": "Inspirado em Paul Desmond: Coles 4038, seco e aveludado",
-    "dB_por_Hz": {
-      "100": 15.3,
-      "250": 14.7,
-      "1000": 16.1,
-      "3000": 11.4,
-      "6000": 7.7,
-      "10000": 6.9,
-      "15000": 9.5
-    }
-  },
-  {
-    "arquivo": "18_Cannonball.wav",
-    "nome": "Cannonball",
-    "descricao": "Inspirado em Cannonball Adderley: U47 encorpado e brilhante",
-    "dB_por_Hz": {
-      "100": 14.3,
-      "250": 14.9,
-      "1000": 13.8,
-      "3000": 14.1,
-      "6000": 13.1,
-      "10000": 13.7,
-      "15000": 17.9
-    }
-  },
-  {
-    "arquivo": "19_Dulfer_Funk.wav",
-    "nome": "Dulfer Funk",
-    "descricao": "Inspirado em Candy Dulfer: MD421, ataque e presenca para funk",
-    "dB_por_Hz": {
-      "100": 4.5,
-      "250": 11.2,
-      "1000": 12.5,
-      "3000": 14.1,
-      "6000": 11.7,
-      "10000": 11.7,
-      "15000": 15.4
-    }
-  },
-  {
-    "arquivo": "20_LeRoi_Moore.wav",
-    "nome": "LeRoi Moore",
-    "descricao": "Inspirado em LeRoi Moore (DMB): corpo e medio marcado, funk",
-    "dB_por_Hz": {
-      "100": 13.4,
-      "250": 13.9,
-      "1000": 14.0,
-      "3000": 12.5,
-      "6000": 10.2,
-      "10000": 15.8,
-      "15000": 17.9
-    }
-  },
-  {
-    "arquivo": "21_Jeff_Coffin.wav",
-    "nome": "Jeff Coffin",
-    "descricao": "Inspirado em Jeff Coffin (DMB): grande, moderno, com borda",
-    "dB_por_Hz": {
-      "100": 6.9,
-      "250": 11.3,
-      "1000": 12.7,
-      "3000": 15.2,
-      "6000": 12.0,
-      "10000": 12.7,
-      "15000": 16.8
-    }
-  },
-  {
-    "arquivo": "22_Coltrane.wav",
-    "nome": "Coltrane",
-    "descricao": "Inspirado em John Coltrane: escuro, denso, medios cheios",
-    "dB_por_Hz": {
-      "100": 14.9,
-      "250": 14.2,
-      "1000": 14.9,
-      "3000": 12.6,
-      "6000": 12.3,
-      "10000": 10.4,
-      "15000": 9.2
-    }
-  },
-  {
-    "arquivo": "23_Neve_1073.wav",
-    "nome": "Neve 1073",
-    "descricao": "Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso",
-    "dB_por_Hz": {
-      "100": 14.6,
-      "250": 12.9,
-      "1000": 14.5,
-      "3000": 12.5,
-      "6000": 10.9,
-      "10000": 15.1,
-      "15000": 17.1
-    }
-  },
-  {
-    "arquivo": "24_API_550.wav",
-    "nome": "API 550 Punch",
-    "descricao": "EQ API 550: medio agressivo em 2.5 kHz, ataque firme",
-    "dB_por_Hz": {
-      "100": 10.3,
-      "250": 11.4,
-      "1000": 12.6,
-      "3000": 14.9,
-      "6000": 13.0,
-      "10000": 12.4,
-      "15000": 15.4
-    }
-  },
-  {
-    "arquivo": "25_Helios_69.wav",
-    "nome": "Helios 69",
-    "descricao": "Console Helios (anos 60/70): medio-grave redondo, agudo vintage",
-    "dB_por_Hz": {
-      "100": 14.2,
-      "250": 14.8,
-      "1000": 15.0,
-      "3000": 12.9,
-      "6000": 13.1,
-      "10000": 14.8,
-      "15000": 15.4
-    }
-  },
-  {
-    "arquivo": "26_Studer_Tape.wav",
-    "nome": "Studer A80 Tape",
-    "descricao": "Fita Studer A80: reforco de grave (head bump) e topo arredondado",
-    "dB_por_Hz": {
-      "100": 15.7,
-      "250": 13.3,
-      "1000": 14.6,
-      "3000": 13.6,
-      "6000": 12.4,
-      "10000": 15.9,
-      "15000": 15.7
-    }
-  },
-  {
-    "arquivo": "27_Maceo_Parker.wav",
-    "nome": "Maceo Parker",
-    "descricao": "Inspirado em Maceo Parker (James Brown): funk nasal e brilhante",
-    "dB_por_Hz": {
-      "100": 2.6,
-      "250": 10.6,
-      "1000": 14.0,
-      "3000": 14.2,
-      "6000": 11.7,
-      "10000": 11.5,
-      "15000": 15.2
-    }
-  },
-  {
-    "arquivo": "28_Phil_Woods.wav",
-    "nome": "Phil Woods",
-    "descricao": "Inspirado em Phil Woods: bebop claro e cortante",
-    "dB_por_Hz": {
-      "100": 13.0,
-      "250": 12.2,
-      "1000": 13.5,
-      "3000": 13.8,
-      "6000": 13.0,
-      "10000": 16.5,
-      "15000": 17.6
-    }
-  },
-  {
-    "arquivo": "29_Art_Pepper.wav",
-    "nome": "Art Pepper",
-    "descricao": "Inspirado em Art Pepper: west coast, quente e lirico",
-    "dB_por_Hz": {
-      "100": 14.3,
-      "250": 14.2,
-      "1000": 14.8,
-      "3000": 13.0,
-      "6000": 8.9,
-      "10000": 8.9,
-      "15000": 11.5
-    }
-  },
-  {
-    "arquivo": "30_Kenny_Garrett.wav",
-    "nome": "Kenny Garrett",
-    "descricao": "Inspirado em Kenny Garrett: moderno, intenso, com borda",
-    "dB_por_Hz": {
-      "100": 8.2,
-      "250": 11.7,
-      "1000": 13.1,
-      "3000": 15.5,
-      "6000": 12.9,
-      "10000": 17.1,
-      "15000": 18.6
-    }
-  },
-  {
-    "arquivo": "31_Grover_Wash.wav",
+    "arquivo": "13_Grover_Wash.wav",
     "nome": "Grover Wash Jr",
     "descricao": "Inspirado em Grover Washington Jr.: soul suave e encorpado",
     "dB_por_Hz": {
@@ -434,7 +182,147 @@
     }
   },
   {
-    "arquivo": "32_Big_Man_Rock.wav",
+    "arquivo": "14_Desmond_Cool.wav",
+    "nome": "Desmond Cool",
+    "descricao": "Inspirado em Paul Desmond: Coles 4038, seco e aveludado",
+    "dB_por_Hz": {
+      "100": 15.3,
+      "250": 14.7,
+      "1000": 16.1,
+      "3000": 11.4,
+      "6000": 7.7,
+      "10000": 6.9,
+      "15000": 9.5
+    }
+  },
+  {
+    "arquivo": "15_Cannonball.wav",
+    "nome": "Cannonball",
+    "descricao": "Inspirado em Cannonball Adderley: U47 encorpado e brilhante",
+    "dB_por_Hz": {
+      "100": 14.3,
+      "250": 14.9,
+      "1000": 13.8,
+      "3000": 14.1,
+      "6000": 13.1,
+      "10000": 13.7,
+      "15000": 17.9
+    }
+  },
+  {
+    "arquivo": "16_Coltrane.wav",
+    "nome": "Coltrane",
+    "descricao": "Inspirado em John Coltrane: escuro, denso, medios cheios",
+    "dB_por_Hz": {
+      "100": 14.9,
+      "250": 14.2,
+      "1000": 14.9,
+      "3000": 12.6,
+      "6000": 12.3,
+      "10000": 10.4,
+      "15000": 9.2
+    }
+  },
+  {
+    "arquivo": "17_Phil_Woods.wav",
+    "nome": "Phil Woods",
+    "descricao": "Inspirado em Phil Woods: bebop claro e cortante",
+    "dB_por_Hz": {
+      "100": 13.0,
+      "250": 12.2,
+      "1000": 13.5,
+      "3000": 13.8,
+      "6000": 13.0,
+      "10000": 16.5,
+      "15000": 17.6
+    }
+  },
+  {
+    "arquivo": "18_Art_Pepper.wav",
+    "nome": "Art Pepper",
+    "descricao": "Inspirado em Art Pepper: west coast, quente e lirico",
+    "dB_por_Hz": {
+      "100": 14.3,
+      "250": 14.2,
+      "1000": 14.8,
+      "3000": 13.0,
+      "6000": 8.9,
+      "10000": 8.9,
+      "15000": 11.5
+    }
+  },
+  {
+    "arquivo": "19_Kenny_Garrett.wav",
+    "nome": "Kenny Garrett",
+    "descricao": "Inspirado em Kenny Garrett: moderno, intenso, com borda",
+    "dB_por_Hz": {
+      "100": 8.2,
+      "250": 11.7,
+      "1000": 13.1,
+      "3000": 15.5,
+      "6000": 12.9,
+      "10000": 17.1,
+      "15000": 18.6
+    }
+  },
+  {
+    "arquivo": "20_Dulfer_Funk.wav",
+    "nome": "Dulfer Funk",
+    "descricao": "Inspirado em Candy Dulfer: MD421, ataque e presenca para funk",
+    "dB_por_Hz": {
+      "100": 4.5,
+      "250": 11.2,
+      "1000": 12.5,
+      "3000": 14.1,
+      "6000": 11.7,
+      "10000": 11.7,
+      "15000": 15.4
+    }
+  },
+  {
+    "arquivo": "21_Maceo_Parker.wav",
+    "nome": "Maceo Parker",
+    "descricao": "Inspirado em Maceo Parker (James Brown): funk nasal e brilhante",
+    "dB_por_Hz": {
+      "100": 2.6,
+      "250": 10.6,
+      "1000": 14.0,
+      "3000": 14.2,
+      "6000": 11.7,
+      "10000": 11.5,
+      "15000": 15.2
+    }
+  },
+  {
+    "arquivo": "22_LeRoi_Moore.wav",
+    "nome": "LeRoi Moore",
+    "descricao": "Inspirado em LeRoi Moore (DMB): corpo e medio marcado, funk",
+    "dB_por_Hz": {
+      "100": 13.4,
+      "250": 13.9,
+      "1000": 14.0,
+      "3000": 12.5,
+      "6000": 10.2,
+      "10000": 15.8,
+      "15000": 17.9
+    }
+  },
+  {
+    "arquivo": "23_Jeff_Coffin.wav",
+    "nome": "Jeff Coffin",
+    "descricao": "Inspirado em Jeff Coffin (DMB): grande, moderno, com borda",
+    "dB_por_Hz": {
+      "100": 6.9,
+      "250": 11.3,
+      "1000": 12.7,
+      "3000": 15.2,
+      "6000": 12.0,
+      "10000": 12.7,
+      "15000": 16.8
+    }
+  },
+  {
+    "arquivo": "24_Big_Man_Rock.wav",
     "nome": "Clemons Rock",
     "descricao": "Inspirado em Clarence Clemons (E Street Band): grande e roqueiro",
     "dB_por_Hz": {
@@ -445,6 +333,118 @@
       "6000": 10.9,
       "10000": 11.5,
       "15000": 15.2
+    }
+  },
+  {
+    "arquivo": "25_SSL_E_Sax.wav",
+    "nome": "SSL E Sax",
+    "descricao": "Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz",
+    "dB_por_Hz": {
+      "100": 14.9,
+      "250": 12.9,
+      "1000": 13.8,
+      "3000": 15.1,
+      "6000": 11.2,
+      "10000": 16.1,
+      "15000": 19.2
+    }
+  },
+  {
+    "arquivo": "26_SSL_G_Punch.wav",
+    "nome": "SSL G Punch",
+    "descricao": "Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto",
+    "dB_por_Hz": {
+      "100": 15.7,
+      "250": 15.8,
+      "1000": 14.3,
+      "3000": 13.0,
+      "6000": 12.8,
+      "10000": 16.9,
+      "15000": 18.6
+    }
+  },
+  {
+    "arquivo": "27_Neve_1073.wav",
+    "nome": "Neve 1073",
+    "descricao": "Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso",
+    "dB_por_Hz": {
+      "100": 14.6,
+      "250": 12.9,
+      "1000": 14.5,
+      "3000": 12.5,
+      "6000": 10.9,
+      "10000": 15.1,
+      "15000": 17.1
+    }
+  },
+  {
+    "arquivo": "28_API_550.wav",
+    "nome": "API 550 Punch",
+    "descricao": "EQ API 550: medio agressivo em 2.5 kHz, ataque firme",
+    "dB_por_Hz": {
+      "100": 10.3,
+      "250": 11.4,
+      "1000": 12.6,
+      "3000": 14.9,
+      "6000": 13.0,
+      "10000": 12.4,
+      "15000": 15.4
+    }
+  },
+  {
+    "arquivo": "29_Helios_69.wav",
+    "nome": "Helios 69",
+    "descricao": "Console Helios (anos 60/70): medio-grave redondo, agudo vintage",
+    "dB_por_Hz": {
+      "100": 14.2,
+      "250": 14.8,
+      "1000": 15.0,
+      "3000": 12.9,
+      "6000": 13.1,
+      "10000": 14.8,
+      "15000": 15.4
+    }
+  },
+  {
+    "arquivo": "30_Studer_Tape.wav",
+    "nome": "Studer A80 Tape",
+    "descricao": "Fita Studer A80: reforco de grave (head bump) e topo arredondado",
+    "dB_por_Hz": {
+      "100": 15.7,
+      "250": 13.3,
+      "1000": 14.6,
+      "3000": 13.6,
+      "6000": 12.4,
+      "10000": 15.9,
+      "15000": 15.7
+    }
+  },
+  {
+    "arquivo": "31_Gopalnath_Raga.wav",
+    "nome": "Gopalnath Raga",
+    "descricao": "Inspirado em Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario",
+    "dB_por_Hz": {
+      "100": -11.1,
+      "250": 2.7,
+      "1000": 3.5,
+      "3000": 9.2,
+      "6000": 4.7,
+      "10000": -3.6,
+      "15000": -11.8
+    }
+  },
+  {
+    "arquivo": "32_LoFi_Radio.wav",
+    "nome": "LoFi Radio",
+    "descricao": "Efeito radio antigo",
+    "dB_por_Hz": {
+      "100": -34.2,
+      "250": -4.1,
+      "1000": 14.6,
+      "3000": 12.8,
+      "6000": -8.5,
+      "10000": -33.9,
+      "15000": -49.6
     }
   }
 ]

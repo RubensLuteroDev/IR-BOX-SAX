@@ -1,4 +1,4 @@
-﻿"""Gera IRs para sax alto captado com Shure SM57 no M-VAVE IR BOX.
+"""Gera IRs para sax alto captado com Shure SM57 no M-VAVE IR BOX.
 
 Cada IR = (curva do microfone-alvo / curva do SM57) x EQ de limpeza para sax.
 As curvas sao aproximacoes da resposta de frequencia on-axis publicada pelos
@@ -96,95 +96,98 @@ def sax_clean(f):
 
 # ---------------------------------------------------------------- presets
 PRESETS = [
-    # arquivo, nome no pedal (<=16 ASCII), descricao, curva(f) em dB, reflexoes
+    # arquivo, nome no pedal (<=16 ASCII), descricao, curva(f) em dB, efeito
+    # --- Microfones
     ("01_U87_Studio", "U87 Studio", "Neumann U87: neutro, brilho suave em 8-12 kHz",
      lambda f: sax_clean(f) + mic_swap(f, "U87"), None),
-    ("02_C414_Brilho", "C414 Brilho", "AKG C414 XLII: presenca e brilho, sax bem definido",
-     lambda f: sax_clean(f) + mic_swap(f, "C414"), None),
-    ("03_R121_Fita", "R121 Fita", "Royer R-121 (fita): quente, agudos macios",
+    ("02_R121_Fita", "R121 Fita", "Royer R-121 (fita): quente, agudos macios",
      lambda f: sax_clean(f) + mic_swap(f, "R121") + bell(f, 250, 1.5, 0.8), None),
-    ("04_U47_Vintage", "U47 Vintage", "Neumann U47 (valvula): corpo nos medios-graves, classico",
+    ("03_U47_Vintage", "U47 Vintage", "Neumann U47 (valvula): corpo nos medios-graves, classico",
      lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 400, 1, 0.8), None),
-    ("05_MD421_Rock", "MD421 Rock", "Sennheiser MD421: medio com ataque, corta na banda",
+    ("04_MD421_Rock", "MD421 Rock", "Sennheiser MD421: medio com ataque, corta na banda",
      lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 120, 2), None),
-    ("06_RE20_Radio", "RE20 Radio", "Electro-Voice RE20: plano, grave controlado",
+    ("05_RE20_Radio", "RE20 Radio", "Electro-Voice RE20: plano, grave controlado",
      lambda f: sax_clean(f) + mic_swap(f, "RE20"), None),
-    ("07_C4038_Jazz", "Coles4038 Jazz", "Coles 4038 (fita BBC): escuro e aveludado",
+    ("06_C4038_Jazz", "Coles4038 Jazz", "Coles 4038 (fita BBC): escuro e aveludado",
      lambda f: sax_clean(f) + mic_swap(f, "C4038"), None),
-    ("08_SM57_Natural", "SM57 Natural", "SM57 so com a EQ de sax (sem emulacao)",
+    ("07_SM57_Natural", "SM57 Natural", "SM57 so com a EQ de sax (sem emulacao)",
      lambda f: sax_clean(f) + shelf(f, 200, -1) + bell(f, 2800, 1, 1.0)
      + bell(f, 5500, -3, 2.0) + shelf(f, 10000, 2, high=True), None),
-    ("09_Sax_Ao_Vivo", "Sax Ao Vivo", "Palco: menos grave e menos agudo, reduz microfonia",
+    # --- Palco
+    ("08_Sax_Ao_Vivo", "Sax Ao Vivo", "Palco: menos grave e menos agudo, reduz microfonia",
      lambda f: hp(f, 150, 3) + bell(f, 250, -4, 1.2) + bell(f, 800, -2, 1.5)
      + bell(f, 3000, 2, 1.0) + bell(f, 5500, -3, 2.0) + lp(f, 12000, 2), None),
+    # --- Ambiente
+    ("09_Sala_Curta", "U87 Sala Curta", "U87 + reflexoes iniciais de sala pequena (46 ms)",
+     lambda f: sax_clean(f) + mic_swap(f, "U87"), "room"),
+    # --- Saxofonistas (aproximacao de timbre, nao e o som deles): smooth, jazz, funk, rock
     ("10_Sanborn_Solo", "Sanborn Solo", "Inspirado em David Sanborn: U87 com presenca forte em 2.5 kHz",
      lambda f: sax_clean(f) + mic_swap(f, "U87") + hp(f, 130, 2) + bell(f, 2500, 4, 1.0), None),
     ("11_KennyG_Smooth", "Kenny G Smooth", "Inspirado em Kenny G: R-121, medios redondos, topo macio",
      lambda f: sax_clean(f) + mic_swap(f, "R121") + bell(f, 200, 2, 0.8)
      + bell(f, 1000, -1.5, 1.0) + lp(f, 11000, 2), None),
-    ("12_Sala_Curta", "U87 Sala Curta", "U87 + reflexoes iniciais de sala pequena (46 ms)",
-     lambda f: sax_clean(f) + mic_swap(f, "U87"), "room"),
-    ("13_LoFi_Radio", "LoFi Radio", "Efeito radio antigo",
-     lambda f: hp(f, 400, 4) + lp(f, 4000, 6) + bell(f, 1500, 5, 1.0), None),
-    # Canal SSL: so a curva de EQ tipica (IR nao reproduz saturacao/compressor)
-    ("14_SSL_E_Sax", "SSL E Sax", "Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz",
-     lambda f: mic_swap(f, "U87") + hp(f, 100, 3) + bell(f, 300, -3.5, 1.5)
-     + bell(f, 3000, 3, 1.2) + shelf(f, 12000, 2, high=True) + bell(f, 800, -1.5, 1.5), None),
-    ("15_SSL_G_Punch", "SSL G Punch", "Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto",
-     lambda f: mic_swap(f, "C414") + hp(f, 90, 3) + bell(f, 200, 1.5, 1.0)
-     + bell(f, 450, -3, 1.8) + bell(f, 1800, 2.5, 1.2) + shelf(f, 10000, 1.5, high=True), None),
-    # Inspirados em saxofonistas (aproximacao de timbre, nao e o som deles)
-    ("16_Gopalnath_Raga", "Gopalnath Raga", "Inspirado em Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario",
-     lambda f: hp(f, 200, 3) + bell(f, 750, 6, 2.5) + bell(f, 1250, 5, 3.0)
-     + bell(f, 2600, 4, 3.0) + bell(f, 450, -4, 1.5) + lp(f, 8000, 3), "psico"),
-    ("17_Desmond_Cool", "Desmond Cool", "Inspirado em Paul Desmond: Coles 4038, seco e aveludado",
-     lambda f: sax_clean(f) + mic_swap(f, "C4038") + bell(f, 600, 1, 1.0)
-     + bell(f, 3000, -1.5, 1.0), None),
-    ("18_Cannonball", "Cannonball", "Inspirado em Cannonball Adderley: U47 encorpado e brilhante",
-     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 250, 1.5, 1.0)
-     + bell(f, 4000, 2, 1.0), None),
-    ("19_Dulfer_Funk", "Dulfer Funk", "Inspirado em Candy Dulfer: MD421, ataque e presenca para funk",
-     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 140, 2)
-     + bell(f, 2200, 3, 1.2) + bell(f, 600, -1.5, 1.2), None),
-    ("20_LeRoi_Moore", "LeRoi Moore", "Inspirado em LeRoi Moore (DMB): corpo e medio marcado, funk",
-     lambda f: sax_clean(f) + mic_swap(f, "U87") + bell(f, 220, 1.5, 1.0)
-     + bell(f, 1700, 2.5, 1.2) + bell(f, 5500, -1.5, 2.0), None),
-    ("21_Jeff_Coffin", "Jeff Coffin", "Inspirado em Jeff Coffin (DMB): grande, moderno, com borda",
-     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 110, 2)
-     + bell(f, 3000, 2.5, 1.0) + shelf(f, 9000, 1.5, high=True), None),
-    ("22_Coltrane", "Coltrane", "Inspirado em John Coltrane: escuro, denso, medios cheios",
-     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 600, 1.5, 0.9)
-     + bell(f, 3000, -1, 1.0) + lp(f, 9000, 2), None),
-    # Consoles e gravadores classicos (so a curva de EQ/cor tipica, sem saturacao)
-    ("23_Neve_1073", "Neve 1073", "Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso",
-     lambda f: sax_clean(f) + mic_swap(f, "U87") + shelf(f, 220, 1.5) + bell(f, 1600, 2.5, 0.9)
-     + shelf(f, 12000, 2, high=True) + lp(f, 18000, 1), None),
-    ("24_API_550", "API 550 Punch", "EQ API 550: medio agressivo em 2.5 kHz, ataque firme",
-     lambda f: sax_clean(f) + mic_swap(f, "MD421") + bell(f, 400, -2, 1.5) + bell(f, 2500, 3.5, 1.6)
-     + bell(f, 7000, 1.5, 1.0), None),
-    ("25_Helios_69", "Helios 69", "Console Helios (anos 60/70): medio-grave redondo, agudo vintage",
-     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 300, 1.5, 0.8) + bell(f, 1200, 1.5, 1.0)
-     + bell(f, 10000, 2, 0.8) + lp(f, 14000, 2), None),
-    ("26_Studer_Tape", "Studer A80 Tape", "Fita Studer A80: reforco de grave (head bump) e topo arredondado",
-     lambda f: sax_clean(f) + mic_swap(f, "U87") + bell(f, 110, 2, 1.2) + bell(f, 60, -2, 1.5)
-     + lp(f, 15000, 2) + bell(f, 4000, 0.5, 0.7), None),
-    # Mais saxofonistas (aproximacao de timbre)
-    ("27_Maceo_Parker", "Maceo Parker", "Inspirado em Maceo Parker (James Brown): funk nasal e brilhante",
-     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 160, 2) + bell(f, 1300, 3, 1.3)
-     + bell(f, 3500, 2, 1.2), None),
-    ("28_Phil_Woods", "Phil Woods", "Inspirado em Phil Woods: bebop claro e cortante",
-     lambda f: sax_clean(f) + mic_swap(f, "C414") + bell(f, 2000, 2, 1.0) + bell(f, 500, -1, 1.0), None),
-    ("29_Art_Pepper", "Art Pepper", "Inspirado em Art Pepper: west coast, quente e lirico",
-     lambda f: sax_clean(f) + mic_swap(f, "R121") + bell(f, 350, 1, 1.0) + bell(f, 2500, 1, 1.0), None),
-    ("30_Kenny_Garrett", "Kenny Garrett", "Inspirado em Kenny Garrett: moderno, intenso, com borda",
-     lambda f: sax_clean(f) + mic_swap(f, "C414") + hp(f, 120, 2) + bell(f, 3200, 3, 1.2)
-     + shelf(f, 9000, 1.5, high=True), None),
-    ("31_Grover_Wash", "Grover Wash Jr", "Inspirado em Grover Washington Jr.: soul suave e encorpado",
+    ("12_Andre_Paganelli", "Andre Paganelli", "Inspirado em Andre Paganelli (smooth jazz/gospel): doce e cantado, corpo quente, brilho aveludado",
+     lambda f: sax_clean(f) + mic_swap(f, "C414") + bell(f, 230, 1.5, 1.0) + bell(f, 1800, 1.5, 1.0)
+     + bell(f, 4500, -2, 1.5) + bell(f, 9000, 1.5, 0.8) + lp(f, 15000, 2), None),
+    ("13_Grover_Wash", "Grover Wash Jr", "Inspirado em Grover Washington Jr.: soul suave e encorpado",
      lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 250, 1.5, 1.0) + bell(f, 1200, 1, 1.0)
      + lp(f, 12000, 2), None),
-    ("32_Big_Man_Rock", "Clemons Rock", "Inspirado em Clarence Clemons (E Street Band): grande e roqueiro",
+    ("14_Desmond_Cool", "Desmond Cool", "Inspirado em Paul Desmond: Coles 4038, seco e aveludado",
+     lambda f: sax_clean(f) + mic_swap(f, "C4038") + bell(f, 600, 1, 1.0)
+     + bell(f, 3000, -1.5, 1.0), None),
+    ("15_Cannonball", "Cannonball", "Inspirado em Cannonball Adderley: U47 encorpado e brilhante",
+     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 250, 1.5, 1.0)
+     + bell(f, 4000, 2, 1.0), None),
+    ("16_Coltrane", "Coltrane", "Inspirado em John Coltrane: escuro, denso, medios cheios",
+     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 600, 1.5, 0.9)
+     + bell(f, 3000, -1, 1.0) + lp(f, 9000, 2), None),
+    ("17_Phil_Woods", "Phil Woods", "Inspirado em Phil Woods: bebop claro e cortante",
+     lambda f: sax_clean(f) + mic_swap(f, "C414") + bell(f, 2000, 2, 1.0) + bell(f, 500, -1, 1.0), None),
+    ("18_Art_Pepper", "Art Pepper", "Inspirado em Art Pepper: west coast, quente e lirico",
+     lambda f: sax_clean(f) + mic_swap(f, "R121") + bell(f, 350, 1, 1.0) + bell(f, 2500, 1, 1.0), None),
+    ("19_Kenny_Garrett", "Kenny Garrett", "Inspirado em Kenny Garrett: moderno, intenso, com borda",
+     lambda f: sax_clean(f) + mic_swap(f, "C414") + hp(f, 120, 2) + bell(f, 3200, 3, 1.2)
+     + shelf(f, 9000, 1.5, high=True), None),
+    ("20_Dulfer_Funk", "Dulfer Funk", "Inspirado em Candy Dulfer: MD421, ataque e presenca para funk",
+     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 140, 2)
+     + bell(f, 2200, 3, 1.2) + bell(f, 600, -1.5, 1.2), None),
+    ("21_Maceo_Parker", "Maceo Parker", "Inspirado em Maceo Parker (James Brown): funk nasal e brilhante",
+     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 160, 2) + bell(f, 1300, 3, 1.3)
+     + bell(f, 3500, 2, 1.2), None),
+    ("22_LeRoi_Moore", "LeRoi Moore", "Inspirado em LeRoi Moore (DMB): corpo e medio marcado, funk",
+     lambda f: sax_clean(f) + mic_swap(f, "U87") + bell(f, 220, 1.5, 1.0)
+     + bell(f, 1700, 2.5, 1.2) + bell(f, 5500, -1.5, 2.0), None),
+    ("23_Jeff_Coffin", "Jeff Coffin", "Inspirado em Jeff Coffin (DMB): grande, moderno, com borda",
+     lambda f: sax_clean(f) + mic_swap(f, "MD421") + hp(f, 110, 2)
+     + bell(f, 3000, 2.5, 1.0) + shelf(f, 9000, 1.5, high=True), None),
+    ("24_Big_Man_Rock", "Clemons Rock", "Inspirado em Clarence Clemons (E Street Band): grande e roqueiro",
      lambda f: sax_clean(f) + mic_swap(f, "MD421") + bell(f, 200, 2, 1.0) + bell(f, 2000, 3, 1.0)
      + bell(f, 5000, -1, 1.5), None),
+    # --- Mesas, pres e fita (so a curva de EQ/cor tipica, sem saturacao)
+    ("25_SSL_E_Sax", "SSL E Sax", "Canal SSL 4000 E: HPF 100, corte 300, HMF +3 dB 3 kHz, HF +2 dB 12 kHz",
+     lambda f: mic_swap(f, "U87") + hp(f, 100, 3) + bell(f, 300, -3.5, 1.5)
+     + bell(f, 3000, 3, 1.2) + shelf(f, 12000, 2, high=True) + bell(f, 800, -1.5, 1.5), None),
+    ("26_SSL_G_Punch", "SSL G Punch", "Canal SSL G: corpo em 200 Hz, medio-agudo para frente, topo aberto",
+     lambda f: mic_swap(f, "C414") + hp(f, 90, 3) + bell(f, 200, 1.5, 1.0)
+     + bell(f, 450, -3, 1.8) + bell(f, 1800, 2.5, 1.2) + shelf(f, 10000, 1.5, high=True), None),
+    ("27_Neve_1073", "Neve 1073", "Pre/EQ Neve 1073: medios-graves gordos, 1.6 kHz para frente, topo sedoso",
+     lambda f: sax_clean(f) + mic_swap(f, "U87") + shelf(f, 220, 1.5) + bell(f, 1600, 2.5, 0.9)
+     + shelf(f, 12000, 2, high=True) + lp(f, 18000, 1), None),
+    ("28_API_550", "API 550 Punch", "EQ API 550: medio agressivo em 2.5 kHz, ataque firme",
+     lambda f: sax_clean(f) + mic_swap(f, "MD421") + bell(f, 400, -2, 1.5) + bell(f, 2500, 3.5, 1.6)
+     + bell(f, 7000, 1.5, 1.0), None),
+    ("29_Helios_69", "Helios 69", "Console Helios (anos 60/70): medio-grave redondo, agudo vintage",
+     lambda f: sax_clean(f) + mic_swap(f, "U47") + bell(f, 300, 1.5, 0.8) + bell(f, 1200, 1.5, 1.0)
+     + bell(f, 10000, 2, 0.8) + lp(f, 14000, 2), None),
+    ("30_Studer_Tape", "Studer A80 Tape", "Fita Studer A80: reforco de grave (head bump) e topo arredondado",
+     lambda f: sax_clean(f) + mic_swap(f, "U87") + bell(f, 110, 2, 1.2) + bell(f, 60, -2, 1.5)
+     + lp(f, 15000, 2) + bell(f, 4000, 0.5, 0.7), None),
+    # --- FX
+    ("31_Gopalnath_Raga", "Gopalnath Raga", "Inspirado em Kadri Gopalnath (sax carnatico): FX com vogal 'ah', ressonador tipo citara em Eb e swell ao contrario",
+     lambda f: hp(f, 200, 3) + bell(f, 750, 6, 2.5) + bell(f, 1250, 5, 3.0)
+     + bell(f, 2600, 4, 3.0) + bell(f, 450, -4, 1.5) + lp(f, 8000, 3), "psico"),
+    ("32_LoFi_Radio", "LoFi Radio", "Efeito radio antigo",
+     lambda f: hp(f, 400, 4) + lp(f, 4000, 6) + bell(f, 1500, 5, 1.0), None),
 ]
 
 
@@ -241,7 +244,7 @@ def spread(h, iters=200, win_ms=6.0, decay_ms=4.0, seed=1):
 
 
 def add_psico(h):
-    """Efeito do slot 16: ressonador metalico afinado em Mi bemol + swell ao contrario.
+    """Efeito do slot 31 (Gopalnath Raga): ressonador metalico afinado em Mi bemol + swell ao contrario.
 
     - Ressonador: pente com realimentacao a cada 6.43 ms (155.6 Hz = Eb3, a tonica do
       sax alto). Realca a serie harmonica de Eb e da um zumbido metalico, tipo sitar/robo.
